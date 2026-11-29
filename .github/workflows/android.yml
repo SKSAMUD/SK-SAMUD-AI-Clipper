@@ -1,0 +1,33 @@
+
+name: Build SK SAMUD APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        run: |
+          unzip -q SK_SAMUD_AI_Clipper_Android_Project.zip
+          cd SK_SAMUD_AI_Clipper_Android_Project
+          gradle assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SK-SAMUD-APK
+          path: SK_SAMUD_AI_Clipper_Android_Project/app/build/outputs/apk/debug/app-debug.apk
